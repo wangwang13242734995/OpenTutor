@@ -22,7 +22,7 @@ services:
       - key: APP_RUN_ACTIVITY_ENGINE
         value: "true"
       - key: ENVIRONMENT
-        value: production
+        value: development
       - key: AUTH_ENABLED
         value: "false"
       - key: JWT_SECRET_KEY
