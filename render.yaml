@@ -7,7 +7,7 @@ services:
     runtime: docker
     dockerfilePath: apps/api/Dockerfile
     dockerContext: apps/api
-    healthCheckPath: /api/health
+    healthCheckPath: /api/health/live
     plan: free
     envVars:
       # Free 实例不支持持久磁盘：SQLite 放在容器临时目录，重启后数据重置（仅用于试用/演示）
