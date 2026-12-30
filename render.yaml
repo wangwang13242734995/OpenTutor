@@ -28,11 +28,11 @@ services:
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: LLM_PROVIDER
-        sync: false  # Set your LLM provider (ollama, openai, deepseek, etc.)
+        value: deepseek
       - key: LLM_MODEL
-        sync: false  # Set your model name (e.g., deepseek-chat, gpt-4o-mini)
+        value: deepseek-chat
       - key: DEEPSEEK_API_KEY
-        sync: false  # 选 deepseek 时填写；云端没有本地 Ollama，必须用云厂商 Key
+        sync: false  # 只需填这一项：你的 DeepSeek API Key
       - key: CORS_ORIGINS
         fromService:
           type: web
