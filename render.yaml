@@ -6,7 +6,7 @@ services:
     name: opentutor-api
     runtime: docker
     dockerfilePath: apps/api/Dockerfile
-    dockerContext: .
+    dockerContext: apps/api
     healthCheckPath: /api/health
     plan: free
     envVars:
@@ -43,7 +43,7 @@ services:
     name: opentutor-web
     runtime: docker
     dockerfilePath: apps/web/Dockerfile
-    dockerContext: .
+    dockerContext: apps/web
     plan: free
     envVars:
       - key: NEXT_PUBLIC_API_URL
