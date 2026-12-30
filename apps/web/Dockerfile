@@ -3,8 +3,9 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-ARG NEXT_PUBLIC_API_URL=http://localhost:8000/api
-ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+# Next.js 要求 NEXT_PUBLIC_* 在 build 阶段内联；
+# Render 的运行时环境变量对 Docker 构建阶段不可见，故此处显式指定 API 地址
+ENV NEXT_PUBLIC_API_URL=https://opentutor-api-47of.onrender.com/api
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json package-lock.json ./
