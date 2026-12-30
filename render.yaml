@@ -8,13 +8,11 @@ services:
     dockerfilePath: apps/api/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
-    disk:
-      name: opentutor-data
-      mountPath: /var/data
-      sizeGB: 10
+    plan: free
     envVars:
+      # Free 实例不支持持久磁盘：SQLite 放在容器临时目录，重启后数据重置（仅用于试用/演示）
       - key: DATABASE_URL
-        value: sqlite+aiosqlite:////var/data/opentutor.db
+        value: sqlite+aiosqlite:////tmp/opentutor.db
       - key: APP_AUTO_CREATE_TABLES
         value: "true"
       - key: APP_AUTO_SEED_SYSTEM
@@ -44,6 +42,7 @@ services:
     runtime: docker
     dockerfilePath: apps/web/Dockerfile
     dockerContext: .
+    plan: free
     envVars:
       - key: NEXT_PUBLIC_API_URL
         fromService:
