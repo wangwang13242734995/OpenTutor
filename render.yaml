@@ -31,6 +31,8 @@ services:
         sync: false  # Set your LLM provider (ollama, openai, deepseek, etc.)
       - key: LLM_MODEL
         sync: false  # Set your model name (e.g., deepseek-chat, gpt-4o-mini)
+      - key: DEEPSEEK_API_KEY
+        sync: false  # 选 deepseek 时填写；云端没有本地 Ollama，必须用云厂商 Key
       - key: CORS_ORIGINS
         fromService:
           type: web
